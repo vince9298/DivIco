@@ -1,6 +1,7 @@
 // Global state
 let selectedImagePath = null;
 let pywebviewReady = false;
+let currentLang = localStorage.getItem('divico_lang') || 'it';
 
 // DOM Elements
 const extensionInput = document.getElementById('extension-input');
@@ -9,6 +10,7 @@ const imageDropzone = document.getElementById('image-dropzone');
 const browseBtn = document.getElementById('browse-btn');
 const applyBtn = document.getElementById('apply-btn');
 const removeImageBtn = document.getElementById('remove-image-btn');
+const langBtn = document.getElementById('lang-btn');
 
 const dropdownArrow = document.getElementById('dropdown-arrow');
 const dropdownMenu = document.getElementById('dropdown-menu');
@@ -26,6 +28,151 @@ const toastContainer = document.getElementById('toast-container');
 const globalLoader = document.getElementById('global-loader');
 const loaderMessage = document.getElementById('loader-message');
 
+const TRANSLATIONS = {
+    it: {
+        subtitle: "Personalizza le icone dei tuoi file in Windows senza permessi di amministratore.",
+        creatorTitle: "Nuova Personalizzazione",
+        extLabel: "Estensione File",
+        extHelp: "Inserisci l'estensione comprensiva di punto.",
+        sourceImage: "Immagine Sorgente",
+        dragText: "Trascina un'immagine qui oppure",
+        browseBtn: "Sfoglia i File",
+        applyBtn: "Applica Icona",
+        imagePreviewAlt: "Anteprima",
+        removeImageTitle: "Rimuovi immagine",
+        localImageText: "Immagine Locale",
+        historyTitle: "Estensioni Personalizzate",
+        historyEmptyText: "Nessuna estensione personalizzata al momento.",
+        historyEmptySpan: "Le tue personalizzazioni compariranno qui e potrai ripristinarle in qualsiasi momento.",
+        loaderApply: "Applicazione dell'icona per l'estensione {ext} in corso...",
+        loaderRestore: "Ripristino dell'icona originale per l'estensione {ext} in corso...",
+        toastError: "Errore",
+        toastSuccess: "Successo",
+        toastInfo: "Informazione",
+        toastDragError: "Si prega di trascinare solo file immagine.",
+        toastDragInfo: "Utilizza il pulsante \"Sfoglia i File\" per selezionare l'immagine.",
+        toastSelectError: "Impossibile aprire il selettore di file: ",
+        toastApplyError: "Impossibile applicare l'icona: ",
+        toastRestoreError: "Impossibile ripristinare l'icona: ",
+        historyItemModified: "Modificato il: {date}",
+        historyItemRestoreTitle: "Ripristina icona predefinita",
+        msgInvalidExt: "Estensione non valida.",
+        msgImgNotFound: "File immagine non trovato.",
+        msgApplySuccess: "Icona per l'estensione {ext} applicata con successo! Le icone di sistema si stanno aggiornando...",
+        msgApplyError: "Errore durante l'applicazione dell'icona: ",
+        msgRestoreSuccess: "Icona originale per l'estensione {ext} ripristinata con successo!",
+        msgRestoreError: "Errore durante il ripristino dell'icona: "
+    },
+    en: {
+        subtitle: "Customize your file icons in Windows without administrator privileges.",
+        creatorTitle: "New Customization",
+        extLabel: "File Extension",
+        extHelp: "Enter the extension including the dot.",
+        sourceImage: "Source Image",
+        dragText: "Drag an image here or",
+        browseBtn: "Browse Files",
+        applyBtn: "Apply Icon",
+        imagePreviewAlt: "Preview",
+        removeImageTitle: "Remove image",
+        localImageText: "Local Image",
+        historyTitle: "Customized Extensions",
+        historyEmptyText: "No customized extensions at the moment.",
+        historyEmptySpan: "Your customizations will appear here and you can restore them at any time.",
+        loaderApply: "Applying icon for extension {ext}...",
+        loaderRestore: "Restoring original icon for extension {ext}...",
+        toastError: "Error",
+        toastSuccess: "Success",
+        toastInfo: "Information",
+        toastDragError: "Please drag image files only.",
+        toastDragInfo: "Use the \"Browse Files\" button to select the image.",
+        toastSelectError: "Failed to open file selector: ",
+        toastApplyError: "Failed to apply icon: ",
+        toastRestoreError: "Failed to restore icon: ",
+        historyItemModified: "Modified on: {date}",
+        historyItemRestoreTitle: "Restore default icon",
+        msgInvalidExt: "Invalid extension.",
+        msgImgNotFound: "Image file not found.",
+        msgApplySuccess: "Icon for extension {ext} successfully applied! System icons are updating...",
+        msgApplyError: "Error during icon application: ",
+        msgRestoreSuccess: "Original icon for extension {ext} successfully restored!",
+        msgRestoreError: "Error during icon restore: "
+    }
+};
+
+function t(key) {
+    return TRANSLATIONS[currentLang][key] || key;
+}
+
+function translateBackendMessage(msg) {
+    if (currentLang === 'it') return msg;
+    if (msg.includes("Estensione non valida")) {
+        return t("msgInvalidExt");
+    }
+    if (msg.includes("File immagine non trovato")) {
+        return t("msgImgNotFound");
+    }
+    if (msg.includes("applicata con successo")) {
+        const match = msg.match(/l'estensione (.*?) applicata/);
+        const ext = match ? match[1] : '';
+        return t("msgApplySuccess").replace("{ext}", ext);
+    }
+    if (msg.includes("Errore durante l'applicazione")) {
+        return msg.replace("Errore durante l'applicazione dell'icona", t("msgApplyError"));
+    }
+    if (msg.includes("ripristinata con successo")) {
+        const match = msg.match(/l'estensione (.*?) ripristinata/);
+        const ext = match ? match[1] : '';
+        return t("msgRestoreSuccess").replace("{ext}", ext);
+    }
+    if (msg.includes("Errore durante il ripristino")) {
+        return msg.replace("Errore durante il ripristino dell'icona", t("msgRestoreError"));
+    }
+    return msg;
+}
+
+function updateLanguage() {
+    document.getElementById('app-subtitle').textContent = t('subtitle');
+    document.getElementById('creator-title-text').textContent = t('creatorTitle');
+    document.getElementById('ext-label').textContent = t('extLabel');
+    document.getElementById('ext-help').textContent = t('extHelp');
+    document.getElementById('source-image-label').textContent = t('sourceImage');
+    document.getElementById('dropzone-text').textContent = t('dragText');
+    document.getElementById('browse-btn').textContent = t('browseBtn');
+    document.getElementById('apply-btn-text').textContent = t('applyBtn');
+    document.getElementById('history-title-text').textContent = t('historyTitle');
+    
+    document.getElementById('history-empty-text').textContent = t('historyEmptyText');
+    document.getElementById('history-empty-span').textContent = t('historyEmptySpan');
+    
+    document.getElementById('image-preview').alt = t('imagePreviewAlt');
+    document.getElementById('remove-image-btn').title = t('removeImageTitle');
+    
+    if (selectedImagePath) {
+        if (previewFileinfo.textContent === 'Immagine Locale' || previewFileinfo.textContent === 'Local Image') {
+            previewFileinfo.textContent = t('localImageText');
+        }
+    }
+    
+    const dropdownTitles = document.querySelectorAll('.dropdown-section-title');
+    dropdownTitles.forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+    });
+    
+    dropdownItems.forEach(el => {
+        const val = el.getAttribute('data-value');
+        const label = el.getAttribute(`data-${currentLang}`);
+        el.innerHTML = `<b>${val}</b> • ${label}`;
+    });
+
+    if (currentLang === 'it') {
+        langBtn.textContent = '🇬🇧 EN';
+        langBtn.title = 'Passa alla lingua inglese';
+    } else {
+        langBtn.textContent = '🇮🇹 IT';
+        langBtn.title = 'Switch to Italian';
+    }
+}
+
 // Wait for Python webview to be ready
 window.addEventListener('pywebviewready', () => {
     pywebviewReady = true;
@@ -37,6 +184,16 @@ window.addEventListener('pywebviewready', () => {
 document.addEventListener('DOMContentLoaded', () => {
     // Inputs & Validation
     extensionInput.addEventListener('input', validateForm);
+    
+    // Language Switcher Button
+    langBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'it' ? 'en' : 'it';
+        localStorage.setItem('divico_lang', currentLang);
+        updateLanguage();
+    });
+
+    // Run initial language setup
+    updateLanguage();
     
     // File Selection Click
     browseBtn.addEventListener('click', (e) => {
@@ -143,7 +300,7 @@ function handleDrop(e) {
         
         // Verify it is an image
         if (!file.type.startsWith('image/')) {
-            showToast('Errore', 'Si prega di trascinare solo file immagine.', 'error');
+            showToast(t('toastError'), t('toastDragError'), 'error');
             return;
         }
 
@@ -153,7 +310,7 @@ function handleDrop(e) {
         } else {
             // Fallback: use ObjectURL for preview, but we need backend to open file path.
             // If .path is missing, we inform user and open selector.
-            showToast('Informazione', 'Utilizza il pulsante "Sfoglia i File" per selezionare l\'immagine.', 'info');
+            showToast(t('toastInfo'), t('toastDragInfo'), 'info');
             selectFileViaBackend();
         }
     }
@@ -170,7 +327,7 @@ async function selectFileViaBackend() {
             setFileSelection(path, filename);
         }
     } catch (err) {
-        showToast('Errore', 'Impossibile aprire il selettore di file: ' + err, 'error');
+        showToast(t('toastError'), t('toastSelectError') + err, 'error');
     }
 }
 
@@ -187,7 +344,7 @@ function setFileSelection(filePath, fileName, fileObject = null) {
         previewFileinfo.textContent = `${fileObject.type.split('/')[1].toUpperCase()} • ${(fileObject.size / 1024).toFixed(1)} KB`;
     } else {
         imagePreview.src = formattedPath;
-        previewFileinfo.textContent = `Immagine Locale`;
+        previewFileinfo.textContent = t('localImageText');
     }
     
     dropzoneEmptyState.classList.add('d-none');
@@ -278,7 +435,7 @@ function renderHistory(items) {
     historyList.innerHTML = '';
     
     items.forEach(item => {
-        const dateStr = new Date(item.date).toLocaleDateString('it-IT', {
+        const dateStr = new Date(item.date).toLocaleDateString(currentLang === 'it' ? 'it-IT' : 'en-US', {
             day: '2-digit',
             month: '2-digit',
             year: 'numeric',
@@ -298,11 +455,11 @@ function renderHistory(items) {
                 </div>
                 <div class="item-details">
                     <div class="item-ext">${item.ext}</div>
-                    <div class="item-meta">Modificato il: ${dateStr}</div>
+                    <div class="item-meta">${t('historyItemModified').replace('{date}', dateStr)}</div>
                 </div>
             </div>
             <div class="item-right">
-                <button class="btn-icon btn-danger restore-btn" data-ext="${item.ext}" title="Ripristina icona predefinita">
+                <button class="btn-icon btn-danger restore-btn" data-ext="${item.ext}" title="${t('historyItemRestoreTitle')}">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
                         <polyline points="16 3 21 8 16 13"/>
@@ -326,25 +483,25 @@ function renderHistory(items) {
 async function applyCustomIcon() {
     if (!pywebviewReady || !selectedImagePath) return;
     
-    let ext = extensionInput.value.trim().lowerCase || extensionInput.value.trim().toLowerCase();
+    let ext = extensionInput.value.trim().toLowerCase();
     if (!ext.startsWith('.')) {
         ext = '.' + ext;
     }
     
-    showLoader(`Applicazione dell'icona per l'estensione ${ext} in corso...`);
+    showLoader(t('loaderApply').replace('{ext}', ext));
     
     try {
         const result = await pywebview.api.apply_custom_icon(ext, selectedImagePath);
         if (result.success) {
-            showToast('Successo', result.msg, 'success');
+            showToast(t('toastSuccess'), translateBackendMessage(result.msg), 'success');
             clearImageSelection();
             extensionInput.value = '';
             await loadHistory();
         } else {
-            showToast('Errore', result.msg, 'error');
+            showToast(t('toastError'), translateBackendMessage(result.msg), 'error');
         }
     } catch (err) {
-        showToast('Errore', 'Impossibile applicare l\'icona: ' + err, 'error');
+        showToast(t('toastError'), t('toastApplyError') + err, 'error');
     } finally {
         hideLoader();
     }
@@ -353,18 +510,18 @@ async function applyCustomIcon() {
 async function restoreDefaultIcon(ext) {
     if (!pywebviewReady) return;
     
-    showLoader(`Ripristino dell'icona originale per l'estensione ${ext} in corso...`);
+    showLoader(t('loaderRestore').replace('{ext}', ext));
     
     try {
         const result = await pywebview.api.restore_default_icon(ext);
         if (result.success) {
-            showToast('Successo', result.msg, 'success');
+            showToast(t('toastSuccess'), translateBackendMessage(result.msg), 'success');
             await loadHistory();
         } else {
-            showToast('Errore', result.msg, 'error');
+            showToast(t('toastError'), translateBackendMessage(result.msg), 'error');
         }
     } catch (err) {
-        showToast('Errore', 'Impossibile ripristinare l\'icona: ' + err, 'error');
+        showToast(t('toastError'), t('toastRestoreError') + err, 'error');
     } finally {
         hideLoader();
     }

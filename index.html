@@ -14,18 +14,21 @@
     <div class="app-container">
         <!-- Sidebar / Header -->
         <header class="app-header">
-            <div class="logo-area">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
+            <div class="header-main">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>DivIco</h1>
+                        <span class="version">v1.0.0</span>
+                    </div>
                 </div>
-                <div class="logo-text">
-                    <h1>DivIco</h1>
-                    <span class="version">v1.0.0</span>
-                </div>
+                <button id="lang-btn" class="lang-btn" title="Cambia lingua / Switch language">🇬🇧 EN</button>
             </div>
-            <p class="subtitle">Personalizza le icone dei tuoi file in Windows senza permessi di amministratore.</p>
+            <p class="subtitle" id="app-subtitle">Personalizza le icone dei tuoi file in Windows senza permessi di amministratore.</p>
         </header>
 
         <!-- Main Content -->
@@ -36,11 +39,11 @@
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 5v14M5 12h14"/>
                     </svg>
-                    Nuova Personalizzazione
+                    <span id="creator-title-text">Nuova Personalizzazione</span>
                 </h2>
 
                 <div class="form-group">
-                    <label for="extension-input">Estensione File</label>
+                    <label for="extension-input" id="ext-label">Estensione File</label>
                     <div class="custom-dropdown" id="ext-dropdown">
                         <div class="dropdown-trigger">
                             <input type="text" id="extension-input" placeholder="Es. .txt, .myext" autocomplete="off">
@@ -51,45 +54,45 @@
                             </button>
                         </div>
                         <div class="dropdown-menu d-none" id="dropdown-menu">
-                            <div class="dropdown-section-title">Generali</div>
-                            <div class="dropdown-item" data-value=".txt"><b>.txt</b> • Testo</div>
-                            <div class="dropdown-item" data-value=".py"><b>.py</b> • Python</div>
-                            <div class="dropdown-item" data-value=".zip"><b>.zip</b> • Archivio ZIP</div>
-                            <div class="dropdown-item" data-value=".pdf"><b>.pdf</b> • Documento PDF</div>
-                            <div class="dropdown-item" data-value=".png"><b>.png</b> • Immagine PNG</div>
-                            <div class="dropdown-item" data-value=".jpg"><b>.jpg</b> • Immagine JPG</div>
-                            <div class="dropdown-item" data-value=".mp4"><b>.mp4</b> • Video MP4</div>
-                            <div class="dropdown-item" data-value=".mp3"><b>.mp3</b> • Audio MP3</div>
-                            <div class="dropdown-item" data-value=".html"><b>.html</b> • Pagina HTML</div>
-                            <div class="dropdown-item" data-value=".css"><b>.css</b> • Stili CSS</div>
-                            <div class="dropdown-item" data-value=".js"><b>.js</b> • Script JS</div>
+                            <div class="dropdown-section-title" data-it="Generali" data-en="General">Generali</div>
+                            <div class="dropdown-item" data-value=".txt" data-it="Testo" data-en="Text"><b>.txt</b> • Testo</div>
+                            <div class="dropdown-item" data-value=".py" data-it="Python" data-en="Python"><b>.py</b> • Python</div>
+                            <div class="dropdown-item" data-value=".zip" data-it="Archivio ZIP" data-en="ZIP Archive"><b>.zip</b> • Archivio ZIP</div>
+                            <div class="dropdown-item" data-value=".pdf" data-it="Documento PDF" data-en="PDF Document"><b>.pdf</b> • Documento PDF</div>
+                            <div class="dropdown-item" data-value=".png" data-it="Immagine PNG" data-en="PNG Image"><b>.png</b> • Immagine PNG</div>
+                            <div class="dropdown-item" data-value=".jpg" data-it="Immagine JPG" data-en="JPG Image"><b>.jpg</b> • Immagine JPG</div>
+                            <div class="dropdown-item" data-value=".mp4" data-it="Video MP4" data-en="MP4 Video"><b>.mp4</b> • Video MP4</div>
+                            <div class="dropdown-item" data-value=".mp3" data-it="Audio MP3" data-en="MP3 Audio"><b>.mp3</b> • Audio MP3</div>
+                            <div class="dropdown-item" data-value=".html" data-it="Pagina HTML" data-en="HTML Page"><b>.html</b> • Pagina HTML</div>
+                            <div class="dropdown-item" data-value=".css" data-it="Stili CSS" data-en="CSS Style"><b>.css</b> • Stili CSS</div>
+                            <div class="dropdown-item" data-value=".js" data-it="Script JS" data-en="JS Script"><b>.js</b> • Script JS</div>
                             
-                            <div class="dropdown-section-title">Microsoft Word</div>
-                            <div class="dropdown-item" data-value=".docx"><b>.docx</b> • Documento Word</div>
-                            <div class="dropdown-item" data-value=".doc"><b>.doc</b> • Word 97-2003</div>
-                            <div class="dropdown-item" data-value=".docm"><b>.docm</b> • Word con macro</div>
-                            <div class="dropdown-item" data-value=".dotx"><b>.dotx</b> • Modello Word</div>
-
-                            <div class="dropdown-section-title">Microsoft Excel</div>
-                            <div class="dropdown-item" data-value=".xlsx"><b>.xlsx</b> • Foglio Excel</div>
-                            <div class="dropdown-item" data-value=".xls"><b>.xls</b> • Excel 97-2003</div>
-                            <div class="dropdown-item" data-value=".xlsm"><b>.xlsm</b> • Excel con macro</div>
-                            <div class="dropdown-item" data-value=".xlsb"><b>.xlsb</b> • Foglio binario Excel</div>
-                            <div class="dropdown-item" data-value=".xltx"><b>.xltx</b> • Modello Excel</div>
-
-                            <div class="dropdown-section-title">Microsoft PowerPoint</div>
-                            <div class="dropdown-item" data-value=".pptx"><b>.pptx</b> • Presentazione PowerPoint</div>
-                            <div class="dropdown-item" data-value=".ppt"><b>.ppt</b> • PowerPoint 97-2003</div>
-                            <div class="dropdown-item" data-value=".pptm"><b>.pptm</b> • PowerPoint con macro</div>
-                            <div class="dropdown-item" data-value=".ppsx"><b>.ppsx</b> • Presentazione PowerPoint (Show)</div>
-                            <div class="dropdown-item" data-value=".potx"><b>.potx</b> • Modello PowerPoint</div>
+                            <div class="dropdown-section-title" data-it="Microsoft Word" data-en="Microsoft Word">Microsoft Word</div>
+                            <div class="dropdown-item" data-value=".docx" data-it="Documento Word" data-en="Word Document"><b>.docx</b> • Documento Word</div>
+                            <div class="dropdown-item" data-value=".doc" data-it="Word 97-2003" data-en="Word 97-2003"><b>.doc</b> • Word 97-2003</div>
+                            <div class="dropdown-item" data-value=".docm" data-it="Word con macro" data-en="Macro-enabled Word"><b>.docm</b> • Word con macro</div>
+                            <div class="dropdown-item" data-value=".dotx" data-it="Modello Word" data-en="Word Template"><b>.dotx</b> • Modello Word</div>
+ 
+                            <div class="dropdown-section-title" data-it="Microsoft Excel" data-en="Microsoft Excel">Microsoft Excel</div>
+                            <div class="dropdown-item" data-value=".xlsx" data-it="Foglio Excel" data-en="Excel Spreadsheet"><b>.xlsx</b> • Foglio Excel</div>
+                            <div class="dropdown-item" data-value=".xls" data-it="Excel 97-2003" data-en="Excel 97-2003"><b>.xls</b> • Excel 97-2003</div>
+                            <div class="dropdown-item" data-value=".xlsm" data-it="Excel con macro" data-en="Macro-enabled Excel"><b>.xlsm</b> • Excel con macro</div>
+                            <div class="dropdown-item" data-value=".xlsb" data-it="Foglio binario Excel" data-en="Excel Binary Spreadsheet"><b>.xlsb</b> • Foglio binario Excel</div>
+                            <div class="dropdown-item" data-value=".xltx" data-it="Modello Excel" data-en="Excel Template"><b>.xltx</b> • Modello Excel</div>
+ 
+                            <div class="dropdown-section-title" data-it="Microsoft PowerPoint" data-en="Microsoft PowerPoint">Microsoft PowerPoint</div>
+                            <div class="dropdown-item" data-value=".pptx" data-it="Presentazione PowerPoint" data-en="PowerPoint Presentation"><b>.pptx</b> • Presentazione PowerPoint</div>
+                            <div class="dropdown-item" data-value=".ppt" data-it="PowerPoint 97-2003" data-en="PowerPoint 97-2003"><b>.ppt</b> • PowerPoint 97-2003</div>
+                            <div class="dropdown-item" data-value=".pptm" data-it="PowerPoint con macro" data-en="Macro-enabled PowerPoint"><b>.pptm</b> • PowerPoint con macro</div>
+                            <div class="dropdown-item" data-value=".ppsx" data-it="Presentazione PowerPoint (Show)" data-en="PowerPoint Show"><b>.ppsx</b> • Presentazione PowerPoint (Show)</div>
+                            <div class="dropdown-item" data-value=".potx" data-it="Modello PowerPoint" data-en="PowerPoint Template"><b>.potx</b> • Modello PowerPoint</div>
                         </div>
                     </div>
-                    <span class="help-text">Inserisci l'estensione comprensiva di punto.</span>
+                    <span class="help-text" id="ext-help">Inserisci l'estensione comprensiva di punto.</span>
                 </div>
 
                 <div class="form-group">
-                    <label>Immagine Sorgente</label>
+                    <label id="source-image-label">Immagine Sorgente</label>
                     <div class="dropzone" id="image-dropzone">
                         <input type="file" id="file-input" accept="image/*" style="display: none;">
                         <div class="dropzone-empty" id="dropzone-empty-state">
@@ -100,7 +103,7 @@
                                     <polyline points="21 15 16 10 5 21"/>
                                 </svg>
                             </div>
-                            <p class="dropzone-text">Trascina un'immagine qui oppure</p>
+                            <p class="dropzone-text" id="dropzone-text">Trascina un'immagine qui oppure</p>
                             <button type="button" class="btn btn-secondary" id="browse-btn">Sfoglia i File</button>
                         </div>
                         <div class="dropzone-preview d-none" id="dropzone-preview-state">
@@ -127,7 +130,7 @@
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon-svg">
                             <polyline points="20 6 9 17 4 12"/>
                         </svg>
-                        Applica Icona
+                        <span id="apply-btn-text">Applica Icona</span>
                     </button>
                 </div>
             </section>
@@ -138,7 +141,7 @@
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    Estensioni Personalizzate
+                    <span id="history-title-text">Estensioni Personalizzate</span>
                 </h2>
                 
                 <div class="history-list-wrapper">
@@ -150,8 +153,8 @@
                                 <path d="M12 16v-4M12 8h.01"/>
                             </svg>
                         </div>
-                        <p>Nessuna estensione personalizzata al momento.</p>
-                        <span>Le tue personalizzazioni compariranno qui e potrai ripristinarle in qualsiasi momento.</span>
+                        <p id="history-empty-text">Nessuna estensione personalizzata al momento.</p>
+                        <span id="history-empty-span">Le tue personalizzazioni compariranno qui e potrai ripristinarle in qualsiasi momento.</span>
                     </div>
 
                     <!-- Items List -->
