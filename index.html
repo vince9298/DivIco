@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DivIco - Personalizzatore Icone Estensioni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>DivIco</h1>
+                    <span class="version">v1.0.0</span>
+                </div>
+            </div>
+            <p class="subtitle">Personalizza le icone dei tuoi file in Windows senza permessi di amministratore.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <!-- Left Panel: Creator -->
+            <section class="panel creator-panel">
+                <h2 class="panel-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Nuova Personalizzazione
+                </h2>
+
+                <div class="form-group">
+                    <label for="extension-input">Estensione File</label>
+                    <div class="custom-dropdown" id="ext-dropdown">
+                        <div class="dropdown-trigger">
+                            <input type="text" id="extension-input" placeholder="Es. .txt, .myext" autocomplete="off">
+                            <button type="button" class="dropdown-arrow-btn" id="dropdown-arrow" title="Mostra estensioni comuni">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="dropdown-menu d-none" id="dropdown-menu">
+                            <div class="dropdown-section-title">Generali</div>
+                            <div class="dropdown-item" data-value=".txt"><b>.txt</b> • Testo</div>
+                            <div class="dropdown-item" data-value=".py"><b>.py</b> • Python</div>
+                            <div class="dropdown-item" data-value=".zip"><b>.zip</b> • Archivio ZIP</div>
+                            <div class="dropdown-item" data-value=".pdf"><b>.pdf</b> • Documento PDF</div>
+                            <div class="dropdown-item" data-value=".png"><b>.png</b> • Immagine PNG</div>
+                            <div class="dropdown-item" data-value=".jpg"><b>.jpg</b> • Immagine JPG</div>
+                            <div class="dropdown-item" data-value=".mp4"><b>.mp4</b> • Video MP4</div>
+                            <div class="dropdown-item" data-value=".mp3"><b>.mp3</b> • Audio MP3</div>
+                            <div class="dropdown-item" data-value=".html"><b>.html</b> • Pagina HTML</div>
+                            <div class="dropdown-item" data-value=".css"><b>.css</b> • Stili CSS</div>
+                            <div class="dropdown-item" data-value=".js"><b>.js</b> • Script JS</div>
+                            
+                            <div class="dropdown-section-title">Microsoft Word</div>
+                            <div class="dropdown-item" data-value=".docx"><b>.docx</b> • Documento Word</div>
+                            <div class="dropdown-item" data-value=".doc"><b>.doc</b> • Word 97-2003</div>
+                            <div class="dropdown-item" data-value=".docm"><b>.docm</b> • Word con macro</div>
+                            <div class="dropdown-item" data-value=".dotx"><b>.dotx</b> • Modello Word</div>
+
+                            <div class="dropdown-section-title">Microsoft Excel</div>
+                            <div class="dropdown-item" data-value=".xlsx"><b>.xlsx</b> • Foglio Excel</div>
+                            <div class="dropdown-item" data-value=".xls"><b>.xls</b> • Excel 97-2003</div>
+                            <div class="dropdown-item" data-value=".xlsm"><b>.xlsm</b> • Excel con macro</div>
+                            <div class="dropdown-item" data-value=".xlsb"><b>.xlsb</b> • Foglio binario Excel</div>
+                            <div class="dropdown-item" data-value=".xltx"><b>.xltx</b> • Modello Excel</div>
+
+                            <div class="dropdown-section-title">Microsoft PowerPoint</div>
+                            <div class="dropdown-item" data-value=".pptx"><b>.pptx</b> • Presentazione PowerPoint</div>
+                            <div class="dropdown-item" data-value=".ppt"><b>.ppt</b> • PowerPoint 97-2003</div>
+                            <div class="dropdown-item" data-value=".pptm"><b>.pptm</b> • PowerPoint con macro</div>
+                            <div class="dropdown-item" data-value=".ppsx"><b>.ppsx</b> • Presentazione PowerPoint (Show)</div>
+                            <div class="dropdown-item" data-value=".potx"><b>.potx</b> • Modello PowerPoint</div>
+                        </div>
+                    </div>
+                    <span class="help-text">Inserisci l'estensione comprensiva di punto.</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Immagine Sorgente</label>
+                    <div class="dropzone" id="image-dropzone">
+                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                        <div class="dropzone-empty" id="dropzone-empty-state">
+                            <div class="dropzone-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                            </div>
+                            <p class="dropzone-text">Trascina un'immagine qui oppure</p>
+                            <button type="button" class="btn btn-secondary" id="browse-btn">Sfoglia i File</button>
+                        </div>
+                        <div class="dropzone-preview d-none" id="dropzone-preview-state">
+                            <div class="preview-container">
+                                <img id="image-preview" src="" alt="Anteprima">
+                                <div class="icon-badge">ICO</div>
+                            </div>
+                            <div class="preview-details">
+                                <span class="file-name" id="preview-filename">nome_file.png</span>
+                                <span class="file-info" id="preview-fileinfo">PNG • 512x512</span>
+                            </div>
+                            <button type="button" class="btn-icon btn-danger" id="remove-image-btn" title="Rimuovi immagine">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" id="apply-btn" disabled>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon-svg">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Applica Icona
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel: History / List -->
+            <section class="panel list-panel">
+                <h2 class="panel-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Estensioni Personalizzate
+                </h2>
+                
+                <div class="history-list-wrapper">
+                    <!-- Empty State -->
+                    <div class="history-empty" id="history-empty-state">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 16v-4M12 8h.01"/>
+                            </svg>
+                        </div>
+                        <p>Nessuna estensione personalizzata al momento.</p>
+                        <span>Le tue personalizzazioni compariranno qui e potrai ripristinarle in qualsiasi momento.</span>
+                    </div>
+
+                    <!-- Items List -->
+                    <div class="history-list d-none" id="history-list">
+                        <!-- Card template (dynamically generated in JS) -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Loader overlay for application actions -->
+    <div class="loader-overlay d-none" id="global-loader">
+        <div class="loader-spinner"></div>
+        <p id="loader-message">Applicazione dell'icona in corso...</p>
+    </div>
+</body>
+</html>
